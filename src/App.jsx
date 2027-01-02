@@ -16,6 +16,8 @@ export default function App() {
   const [msg, setMsg] = useState('');
   const [sending, setSending] = useState(false);
   const [form, setForm] = useState({ name: '', phone: '', address: '' });
+  const [vendorForm, setVendorForm] = useState({ businessName: '', contactName: '', phone: '', email: '', address: '', description: '' });
+  const [vendorSending, setVendorSending] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -122,7 +124,20 @@ export default function App() {
             <div className="card"><label>{m.vendor}</label><h3>{m.name}</h3><p>{m.description}</p><div className="price"><b>{cash(m.price)}</b><button onClick={() => add(m)} aria-label={'Add ' + m.name + ' to cart'}><Plus/></button></div></div>
           </article>)}</div>}
       </section>
-      <section className="vendor" id="vendors"><div><label>ARE YOU A FOOD SELLER?</label><h2>Bring your kitchen to more customers.</h2><p>Vendor applications will be reviewed by GABGEO before a shop appears publicly.</p></div><a href="mailto:vendors@gabgeofoodconnect.com">Enquire about becoming a vendor</a></section>
+      <section className="vendor" id="vendors">
+        <div><label>ARE YOU A FOOD SELLER?</label><h2>Bring your kitchen to more customers.</h2><p>Apply to join GABGEO FOOD CONNECT in Victoria Island. Every application is reviewed before a vendor or menu is published.</p></div>
+        <form className="vendor-form" onSubmit={submitVendor}>
+          <h3>Vendor registration</h3>
+          <input required minLength="2" maxLength="120" placeholder="Business / restaurant name" value={vendorForm.businessName} onChange={e => setVendorForm({ ...vendorForm, businessName: e.target.value })}/>
+          <input required minLength="2" maxLength="100" placeholder="Contact person's full name" value={vendorForm.contactName} onChange={e => setVendorForm({ ...vendorForm, contactName: e.target.value })}/>
+          <input required minLength="7" maxLength="20" type="tel" placeholder="Phone number" value={vendorForm.phone} onChange={e => setVendorForm({ ...vendorForm, phone: e.target.value })}/>
+          <input required type="email" maxLength="254" placeholder="Email address" value={vendorForm.email} onChange={e => setVendorForm({ ...vendorForm, email: e.target.value })}/>
+          <input required minLength="5" maxLength="300" placeholder="Business address in Victoria Island" value={vendorForm.address} onChange={e => setVendorForm({ ...vendorForm, address: e.target.value })}/>
+          <textarea maxLength="1000" placeholder="Tell us about your food business (optional)" value={vendorForm.description} onChange={e => setVendorForm({ ...vendorForm, description: e.target.value })}/>
+          <button className="button wide" disabled={vendorSending}>{vendorSending ? 'Submitting application…' : 'Submit vendor application'}</button>
+          <small>Submitting this form sends your details to GABGEO for review. Your shop will not appear publicly until approved.</small>
+        </form>
+      </section>
     </main>
     <footer><b>GABGEO FOOD CONNECT</b><p>Neighbourhood food ordering · Victoria Island, Lagos</p><small>Only approved vendor listings and current menu prices are shown.</small></footer>
     {checkout && <div className="shade" onClick={() => setCheckout(false)}><aside onClick={e => e.stopPropagation()}>
