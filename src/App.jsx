@@ -93,6 +93,26 @@ export default function App() {
     setMsg('Order ' + data.orderReference + ' received. GABGEO will contact you to confirm delivery.');
   }
 
+  async function submitVendor(e) {
+    e.preventDefault();
+    if (!supabase || vendorSending) return;
+    setVendorSending(true);
+    setMsg('');
+    try {
+      const { data, error } = await supabase.functions.invoke('vendor-application', { body: vendorForm });
+      if (error || !data?.success) {
+        setMsg(data?.error || error?.message || 'We could not submit your application. Please try again.');
+        return;
+      }
+      setVendorForm({ businessName: '', contactName: '', phone: '', email: '', address: '', description: '' });
+      setMsg('Vendor application received. GABGEO will contact you after review.');
+    } catch {
+      setMsg('We could not submit your application. Please check your connection and try again.');
+    } finally {
+      setVendorSending(false);
+    }
+  }
+
   return <>
     <header>
       <a className="logo" href="#"><b>G</b><span>GABGEO <strong>FOOD CONNECT</strong><small>Good food, close to home.</small></span></a>
